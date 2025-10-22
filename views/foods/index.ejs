@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= user.username %>'s Pantry</title>
+</head>
+<body>
+  <h1><%= user.username %>'s Pantry</h1>
+  
+  <nav>
+    <a href="/">Home</a> | 
+    <% if (currentUser._id === user._id.toString()) { %>
+      <a href="/users/<%= user._id %>/foods/new">Add New Item</a> | 
+    <% } %>
+    <a href="/users">View All Users</a>
+  </nav>
+  
+  <% if (foods.length > 0) { %>
+    <h2>Pantry Items:</h2>
+    <ul>
+      <% foods.forEach(food => { %>
+        <li>
+          <strong><%= food.name %></strong>
+          <a href="/users/<%= user._id %>/foods/<%= food._id %>">View</a>
+          <% if (currentUser._id === user._id.toString()) { %>
+            <a href="/users/<%= user._id %>/foods/<%= food._id %>/edit">Edit</a>
+            <form action="/users/<%= user._id %>/foods/<%= food._id %>?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p>This pantry is empty.</p>
+    <% if (currentUser._id === user._id.toString()) { %>
+      <p><a href="/users/<%= user._id %>/foods/new">Add your first item!</a></p>
+    <% } %>
+  <% } %>
+</body>
+</html>

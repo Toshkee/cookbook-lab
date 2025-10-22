@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= food.name %> Details</title>
+</head>
+<body>
+  <%- include('../partials/_navbar.ejs') %>
+  
+  <h1><%= food.name %></h1>
+  
+  <p><strong>Added:</strong> <%= food.createdAt.toLocaleDateString() %></p>
+  
+  <% if (currentUser._id === user._id.toString()) { %>
+    <a href="/users/<%= user._id %>/foods/<%= food._id %>/edit">Edit</a>
+    <form action="/users/<%= user._id %>/foods/<%= food._id %>?_method=DELETE" method="POST" style="display:inline;">
+      <button type="submit">Delete</button>
+    </form>
+  <% } %>
+  
+  <br><br>
+  <a href="/users/<%= user._id %>/foods">Back to Pantry</a> | 
+  <a href="/">Home</a>
+</body>
+</html>
