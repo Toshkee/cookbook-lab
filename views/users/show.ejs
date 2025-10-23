@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= user.username %>'s Pantry</title>
+</head>
+<body>
+  <%- include('../partials/_navbar.ejs') %>
+  
+  <h1><%= user.username %>'s Pantry</h1>
+  
+  <% if (foods.length > 0) { %>
+    <h2>Pantry Items:</h2>
+    <ul>
+      <% foods.forEach(food => { %>
+        <li><%= food.name %></li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p>This pantry is empty.</p>
+  <% } %>
+  
+  <br>
+  <a href="/users">Back to Community</a> | 
+  <a href="/">Home</a>
+</body>
+</html>

@@ -13,11 +13,9 @@
   <form action="/users/<%= currentUser._id %>/foods" method="POST">
     <label for="name">Food Name:</label>
     <input type="text" id="name" name="name" required>
-    
     <button type="submit">Add to Pantry</button>
   </form>
   
-  <br>
   <a href="/users/<%= currentUser._id %>/foods">Back to My Pantry</a>
 </body>
 </html>

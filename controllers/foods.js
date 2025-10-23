@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const User = require('../models/user.js');
 
-
 router.get('/users/:userId/foods', async (req, res) => {
   try {
     const user = await User.findById(req.params.userId);
@@ -20,9 +19,7 @@ router.get('/users/:userId/foods', async (req, res) => {
   }
 });
 
-
 router.get('/users/:userId/foods/new', (req, res) => {
-  
   if (req.params.userId !== req.session.user._id) {
     return res.redirect(`/users/${req.session.user._id}/foods`);
   }
@@ -31,10 +28,8 @@ router.get('/users/:userId/foods/new', (req, res) => {
   });
 });
 
-
 router.post('/users/:userId/foods', async (req, res) => {
   try {
-   
     if (req.params.userId !== req.session.user._id) {
       return res.redirect(`/users/${req.session.user._id}/foods`);
     }
@@ -53,7 +48,6 @@ router.post('/users/:userId/foods', async (req, res) => {
     res.redirect('/');
   }
 });
-
 
 router.get('/users/:userId/foods/:itemId', async (req, res) => {
   try {
@@ -78,10 +72,8 @@ router.get('/users/:userId/foods/:itemId', async (req, res) => {
   }
 });
 
-
 router.get('/users/:userId/foods/:itemId/edit', async (req, res) => {
   try {
-   
     if (req.params.userId !== req.session.user._id) {
       return res.redirect(`/users/${req.session.user._id}/foods`);
     }
@@ -107,10 +99,8 @@ router.get('/users/:userId/foods/:itemId/edit', async (req, res) => {
   }
 });
 
-
 router.put('/users/:userId/foods/:itemId', async (req, res) => {
   try {
-    // Check if the user is updating their own pantry
     if (req.params.userId !== req.session.user._id) {
       return res.redirect(`/users/${req.session.user._id}/foods`);
     }
@@ -135,10 +125,8 @@ router.put('/users/:userId/foods/:itemId', async (req, res) => {
   }
 });
 
-
 router.delete('/users/:userId/foods/:itemId', async (req, res) => {
   try {
-    
     if (req.params.userId !== req.session.user._id) {
       return res.redirect(`/users/${req.session.user._id}/foods`);
     }
@@ -157,7 +145,6 @@ router.delete('/users/:userId/foods/:itemId', async (req, res) => {
     res.redirect('/');
   }
 });
-
 
 router.get('/users', async (req, res) => {
   try {

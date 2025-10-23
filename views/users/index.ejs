@@ -3,16 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CookBook App</title>
+  <title>CookBook Community</title>
 </head>
 <body>
-  <%- include('./partials/_navbar.ejs') %>
+  <%- include('../partials/_navbar.ejs') %>
   
-  <h1>Welcome to CookBook</h1>
-  <% if (user) { %>
-    <p>Hello, <%= user.username %>! Ready to manage your pantry?</p>
-  <% } else { %>
-    <p>Please sign in or sign up to start managing your pantry.</p>
-  <% } %>
+  <h1>CookBook Community</h1>
+  
+  <h2>Community Members:</h2>
+  <ul>
+    <% users.forEach(user => { %>
+      <li>
+        <a href="/users/<%= user._id %>/foods"><%= user.username %></a>
+        <% if (user._id.toString() === currentUser._id) { %>
+          <em>(You)</em>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+  
+  <br>
+  <a href="/">Home</a>
 </body>
 </html>
